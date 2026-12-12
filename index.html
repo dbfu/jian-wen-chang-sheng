@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#10262a" />
+  <title>剑问长生 · 修仙肉鸽</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-N7u2G59t.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DK68XEWg.css">
+  <script id="asset-list" type="application/json">{"seal":"./seal.svg?v=211d43ddcfbb0b27","altar":"./art/altar.webp?v=eae9b072ab5dcbc5","ember":"./art/ember.webp?v=3bb066f027c2e585","frost":"./art/frost.webp?v=c4403600c8da0906","heaven-sky":"./art/heaven-sky.webp?v=850debeee1cd566c","heaven":"./art/heaven.webp?v=1d1323c08069e7d8","ink":"./art/ink.webp?v=cd7bf06a100f15b6","legions":"./art/legions.webp?v=2f1cd124560d9c74","sovereigns":"./art/sovereigns.webp?v=a81f44ec6f96396c","spells":"./art/spells.webp?v=b071690c23180f5e","spirits":"./art/spirits.webp?v=4eae8785f1ebced1","ultimates":"./art/ultimates.webp?v=ebdc7472ab07d203","ma-shan-zheng":"./fonts/ma-shan-zheng.woff?v=af1ed93387f028d6","noto-serif-sc":"./fonts/noto-serif-sc.woff?v=9e503754c6a83258"}</script>
+</head>
+<body>
+<section id="loading" aria-label="剑问长生">
+  <div class="loading-mark" aria-hidden="true">
+    <svg class="orbit" viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
+      <filter id="gold-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .68  -1.1 0 0 1.06 0"/>
+      </filter>
+      <circle r="178" stroke-width=".6"/>
+      <circle r="173" stroke-width="2" stroke-dasharray=".7 3.83"/>
+      <circle r="170" stroke-width="9" stroke-dasharray="1 43.51"/>
+      <circle r="158" stroke-width=".85"/>
+      <circle r="154" stroke-width=".4"/>
+      <circle r="120" stroke-width=".55" stroke-dasharray="1.5 3.21"/>
+      <g id="pole">
+        <path d="M0-197 4-178 0-155-4-178Z M0-146 6-135 0-124-6-135Z" fill="currentColor" stroke="none"/>
+        <path d="M0-169 14-135 0-105-14-135Z M-24-135H24 M0-155V-97" stroke-width=".7"/>
+        <circle cy="-178" r="6"/>
+        <circle cx="111.72" cy="-111.72" r="3" fill="currentColor"/>
+      </g>
+      <use href="#pole" transform="rotate(90)"/>
+      <use href="#pole" transform="rotate(180)"/>
+      <use href="#pole" transform="rotate(270)"/>
+    </svg>
+    <div class="loading-title">剑问长生</div>
+    <div class="stamp">修仙</div>
+  </div>
+  <div class="loading-status">
+    <div class="loading-track" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p><span role="status">正在加载素材</span><b>0%</b></p>
+    <button type="button" id="retry-load" class="btn" hidden>重新加载</button>
+  </div>
+</section>
+<main id="world" hidden>
+  <canvas id="battle" hidden></canvas>
+  <section id="home" aria-label="剑问长生">
+    <div id="landscape">
+      <div id="summit">
+        <canvas width="1000" height="941" aria-hidden="true"></canvas>
+        <button type="button" aria-label="剑修运剑" hidden></button>
+      </div>
+    </div>
+    <canvas id="atmosphere"></canvas>
+    <nav class="tools">
+      <button class="tool" data-act="sound" aria-label="声音" title="声音"></button>
+      <button class="tool" data-act="settings" data-icon="settings" aria-label="设置" title="设置"></button>
+    </nav>
+    <div class="menu">
+      <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><filter x="0" y="0" width="100%" height="100%" id="brush-mask" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .05  0 0 0 0 .075  0 0 0 0 .07  -1.1 0 0 1.06 0"/></filter></svg><div class="logo">
+        <h1></h1>
+        <div class="stamp">修仙</div>
+      </div>
+      <div class="tagline"><i></i>一念入道<span></span>万剑归宗<i></i></div>
+      <button class="start" data-act="start">
+        <svg class="ink-btn" viewBox="0 0 500 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <b class="flourish"></b><strong>开始修行</strong><b class="flourish"></b>
+      </button>
+      <nav class="links">
+        <button data-act="library"><i data-icon="scroll"></i>功法图鉴</button>
+        <button data-act="records"><i data-icon="tower"></i>修行战绩</button>
+        <button data-act="guide"><i data-icon="book"></i>玩法指南</button>
+      </nav>
+    </div>
+  </section>
+  <section id="hud" hidden>
+    <header class="vitals">
+      <div class="face"><canvas id="portrait" width="150" height="150"></canvas></div>
+      <div class="stats"><div><strong id="rank"></strong><span id="hp"></span></div>
+        <div class="bar life"><i></i></div><div class="bar xp"><i></i></div>
+      </div>
+    </header>
+    <div class="wave"><span id="phase"></span><b id="timer"></b></div>
+    <div class="actions"><span class="score"><i data-icon="kill"></i><b id="kills">0</b></span><button class="tool" data-act="pause" data-icon="pause" aria-label="暂停" title="暂停 (Esc)"></button></div>
+    <div id="boss" hidden><span id="boss-name"></span><div class="bar"><i></i></div></div>
+    <div id="spellbar"></div>
+    <div id="moves">
+      <button data-act="dash" id="dash" aria-label="瞬步"><i class="spell s10"></i><b></b><span>瞬步 <kbd>空格</kbd></span></button>
+      <button data-act="ult" id="ult" aria-label="绝技"><i class="spell"></i><b></b><span></span></button>
+    </div>
+    <div id="joy"><i></i></div>
+    <div id="hint"><span class="keyboard">WASD / 方向键移动　·　空格瞬步　·　E 释放绝技</span><span class="touch">拖动屏幕移动　·　点击右下方施法</span></div>
+    <div id="notice"></div>
+  </section>
+  <div id="overlay" hidden></div>
+</main>
+</body>
+</html>
