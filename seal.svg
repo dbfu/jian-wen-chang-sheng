@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
- <circle cx="32" cy="32" r="31" fill="#133336"/><circle cx="32" cy="32" r="28" fill="none" stroke="#dec08b"/>
- <path d="M32 5 38 22 34 44H30L26 22Z M19 39L32 42L45 39L32 47Z M30 44H34V55H30Z" fill="#ffe5b5"/><path d="M32 10V40" stroke="#238278"/>
+  <title>仙魔问道</title>
+  <circle cx="32" cy="32" r="31" fill="#082c30"/>
+  <g transform="rotate(30 32 32)">
+    <circle cx="32" cy="32" r="26" fill="#096d69"/>
+    <path d="M32 6a26 26 0 0 1 0 52 13 13 0 0 1 0-26 13 13 0 0 0 0-26" fill="#bd341e"/>
+    <path d="M32 6a13 13 0 0 1 0 26 13 13 0 0 0 0 26" fill="none" stroke="#fbd58a" stroke-width="2"/>
+    <circle cx="32" cy="19" r="4.5" fill="#ffedb5"/>
+    <circle cx="32" cy="45" r="4.5" fill="#071f26"/>
+    <circle cx="32" cy="32" r="27" fill="none" stroke="#fbd58a" stroke-width="3"/>
+  </g>
 </svg>
