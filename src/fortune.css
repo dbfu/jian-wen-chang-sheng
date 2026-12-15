@@ -1,0 +1,144 @@
+/* The pre-fight choices and defeat report share a frame and a painted boss banner. */
+#overlay:has(.guardian-panel){
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+  background:linear-gradient(#061519b8,#041518e3)
+}
+.panel.guardian-panel{
+  --pad:1.65em;--side:35%;--card-art:7.8em;
+  position:relative;isolation:isolate;display:grid;
+  grid-template-columns:var(--side) minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto;align-items:center;
+  font-size:clamp(11px,min(1.76vw,3.16dvh),19px);width:min(100%,52em);
+  padding:0;overflow:auto;scrollbar-width:none;
+  background:linear-gradient(125deg,#051c20ad,#0c3133e8 53%,#051d20f5),var(--art-pilgrimage) 72% 50%/cover;
+  border:1px solid #ebc780;color:#ffebc3;
+  box-shadow:0 0 0 2px #0a2327,0 0 0 3px #b58d4f,0 1.2em 4em #0009
+}
+.guardian-panel:after{
+  content:'';position:absolute;inset:5px;border:1px solid #d4aa6588;pointer-events:none;
+  --corner:linear-gradient(#ffdb96 0 0);
+  background:var(--corner) left top,var(--corner) left top,var(--corner) right top,var(--corner) right top,
+             var(--corner) left bottom,var(--corner) left bottom,var(--corner) right bottom,var(--corner) right bottom;
+  background-size:1.55em 2px,2px 1.55em;background-repeat:no-repeat
+}
+.panel.guardian-panel h2{
+  grid-area:1/2;color:#ffe1a0;font:2.45em/1.12 var(--script);letter-spacing:.16em;
+  text-shadow:0 .05em .22em #001518;margin:.55em 0 .17em
+}
+.guardian-panel h2:before,.guardian-panel h2:after{width:1.8em;background:linear-gradient(90deg,transparent,#e9c374)}
+.guardian-panel .guardian-meta{grid-area:2/2;font-size:1em;color:#e1ede3;letter-spacing:.07em;line-height:1.6}
+.guardian-meta b{display:inline-block;font:1.1em/1.2 var(--script);padding:.1em .32em;color:#ffebc2;
+  margin-right:.7em;background:#962e1c;border:1px solid #edac6c88;transform:rotate(-4deg)}
+.guardian-scene{
+  grid-area:1/1/-1/2;position:relative;isolation:isolate;align-self:stretch;
+  display:flex;flex-direction:column;align-items:center;justify-content:end;
+  padding:1.6em .8em 4.5em;overflow:hidden;border-right:1px solid #d9b471aa;
+  background:linear-gradient(#04171de0,#05151a26 37%,#061a20b8 62%,#051718 87%),var(--scenery) 50% 50%/cover
+}
+.guardian-scene>span{
+  position:absolute;top:1.65em;left:0;width:100%;
+  letter-spacing:.12em;color:#fff3d1;text-shadow:0 1px 4px #001412
+}
+.guardian-scene strong{font:2.1em/1.3 var(--script);color:var(--accent);letter-spacing:.12em;text-shadow:0 .05em .2em #000}
+.guardian-scene p{font-size:.93em;line-height:1.55;text-wrap:balance;color:#f7ead1;margin-top:.35em}
+.guardian-scene small{font-size:.84em;line-height:1.45;color:#ecc382;margin-top:.35em}
+.guardian-portrait{
+  position:relative;z-index:-1;width:100%;flex:1;container-type:size;margin:1.86em 0 .4em;
+  display:grid;place-items:center
+}
+.guardian-portrait:before,.guardian-portrait:after{
+  content:'';position:absolute;width:min(88cqh,88cqw);aspect-ratio:1;opacity:.65;border:1px solid var(--accent);
+  border-radius:50%;outline:1px solid #ffe3a755;outline-offset:.36em
+}
+.guardian-portrait:after{
+  width:min(98cqh,98cqw);border:none;outline:none;opacity:.62;
+  background:repeating-conic-gradient(var(--accent) 0 1deg,transparent 1deg 7.5deg);
+  mask-image:radial-gradient(closest-side,transparent 82%,#000 83% 88%,transparent 89%)
+}
+.guardian-portrait canvas{position:absolute;width:min(126cqh,126cqw);aspect-ratio:1;z-index:1;filter:drop-shadow(0 .4em .7em #021219bf)}
+.fortune-cards{
+  grid-area:3/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.08em;
+  margin:1.12em var(--pad) 1.22em;align-self:stretch
+}
+.fortune-cards button{
+  --pos:0%;position:relative;display:grid;grid-template-rows:var(--card-art) auto 1fr;
+  background:linear-gradient(#fffaefeb,#ffefd1e3),var(--art-heaven-sky) var(--pos) 100%/auto 100%;
+  border:1px solid #f8d892;box-shadow:0 .35em .9em #01181b99;color:#143832
+}
+.fortune-cards button+button{--pos:100%}
+.fortune-cards button:after{content:'';position:absolute;inset:3px;border:1px solid #c6934599;pointer-events:none}
+.fortune-art{
+  display:grid;place-items:center;border-bottom:2px solid #b88749;
+  background:linear-gradient(#0b262940,#06272c22),var(--art-pilgrimage) var(--pos) 51%/285% auto
+}
+.fortune-art .spell{
+  position:relative;width:calc(var(--card-art) * .71);
+  box-shadow:0 0 0 2px #392615,0 0 0 4px #ffdb8c,0 0 0 5px #714617,0 .2em .85em #01171a,0 0 1em #ffdf81
+}
+.fortune-art .spell:after{content:'';position:absolute;inset:-.6em;border-radius:50%;border:1px solid #ffefbbb3}
+.fortune-seal{
+  position:absolute;top:0;right:.8em;z-index:1;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - .4em),0 100%);
+  font:1.1em/1 var(--script);background:linear-gradient(90deg,#762418,#b13c24,#822316);
+  border-inline:1px solid #f1c67d;color:#fff0c4;padding:.65em .23em .85em
+}
+.fortune-cards strong{font:1.92em/1.2 var(--script);letter-spacing:.1em;padding:.4em 0 .18em .1em}
+.fortune-effect{
+  display:block;position:relative;padding:.64em 1em .98em;min-height:4.7em;
+  line-height:1.55;text-wrap:balance;color:#30372a
+}
+.fortune-effect:before{content:'';position:absolute;top:.1em;inset-inline:14%;height:1px;
+  background:linear-gradient(90deg,transparent,#ac7b38,transparent)}
+.fortune-effect em{font-style:normal;color:#a43219;font-weight:700;white-space:nowrap}
+.fortune-effect span,.guardian-scene p span{display:inline-block;max-width:100%}
+.panel.guardian-panel .home-link{grid-area:4/1;z-index:1;justify-self:center;color:#efd19b;line-height:1.6;margin:0 0 1.55em;padding:.55em 1.35em}
+.fortune-cards button:focus-visible{outline:2px solid #fff0ae;outline-offset:3px}
+@media(hover:hover){
+  .fortune-cards button:hover{transform:translateY(-.22em);filter:brightness(1.05);box-shadow:0 0 1.1em #f6cc735e}
+}
+@media(prefers-reduced-motion:no-preference){
+  .guardian-portrait:after{animation:spin 50s linear infinite}
+  .fortune-cards button{animation:unseal .35s ease-out backwards}
+  .fortune-cards button+button{animation-delay:.08s}
+}
+@keyframes unseal{from{opacity:0;transform:translateY(.75em)}}
+@media (orientation:landscape) and (max-height:620px){
+  .panel.guardian-panel{--pad:1.28em;--card-art:6.6em;font-size:clamp(11px,min(1.87vw,3.56dvh),18px)}
+  .panel.guardian-panel h2{font-size:2.17em;margin:.55em 0 .12em}
+  .fortune-cards{margin-block:.75em .85em;gap:.85em}
+  .fortune-cards strong{font-size:1.72em;padding-top:.34em}
+  .fortune-effect{padding:.5em .75em .8em;min-height:4.3em;line-height:1.45}
+  .panel.guardian-panel .home-link{margin-bottom:1.06em}
+  .guardian-scene{padding-bottom:4.25em}
+  .guardian-scene>span{top:1.22em}
+  .guardian-portrait{margin-top:1.35em}
+  .fortune-effect span{display:inline}
+}
+@media (max-aspect-ratio:11/10){
+  .panel.guardian-panel{
+    --pad:1em;--card-art:6.9em;font-size:clamp(12px,min(3.74vw,2.19dvh),18px);width:min(100%,30em);
+    grid-template-columns:100%;grid-template-rows:auto auto auto 1fr auto auto
+  }
+  .panel.guardian-panel h2{grid-area:2/1;font-size:2.2em;margin:.5em 0 .14em}
+  .guardian-panel .guardian-meta{grid-area:3/1}
+  .fortune-cards{grid-area:4/1;margin-block:1em 1.1em;gap:.8em}
+  .fortune-cards strong{font-size:1.75em}
+  .fortune-effect{padding:.65em .75em 1em;min-height:5em;font-size:.98em}
+  .fortune-seal{right:.5em;font-size:.95em}
+  .panel.guardian-panel .home-link{grid-area:6/1;margin:.25em 0 .46em}
+  .guardian-scene{
+    grid-area:1/1;min-height:10.2em;align-items:start;justify-content:center;text-align:left;
+    padding:1.45em 42% 1.45em 1.5em;border-right:none;border-bottom:1px solid #eac275aa;
+    background:linear-gradient(100deg,#04191ef7 4%,#05151ab5 44%,#05151a19),var(--scenery) 50% 12%/cover
+  }
+  .guardian-scene>span{position:static;font-size:.91em;letter-spacing:.06em}
+  .guardian-scene strong{font-size:1.95em;margin:.17em 0 0}
+  .guardian-scene p{margin-top:.22em}
+  .guardian-portrait{position:absolute;inset:50% 1em auto auto;transform:translateY(-50%);width:min(36%,9.5em);aspect-ratio:1;margin:0}
+}
+@media (orientation:portrait) and (max-height:680px){
+  .panel.guardian-panel{--card-art:5.85em}
+  .guardian-scene{min-height:8.6em;padding-block:.85em}
+  .guardian-portrait{width:7.9em}
+  .fortune-cards{margin-block:.7em .85em}
+  .fortune-seal{right:.42em}
+}

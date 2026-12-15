@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.npmrc
+.vscode/
+.idea/
+
+# Local builds, store material and design drafts
+/packages/
+/previews/
+/art-source/
+/*-仙魔问道/
+/*prompts.txt
+/仙魔问道-*.md
+*.zip

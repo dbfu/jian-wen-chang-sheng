@@ -1,0 +1,81 @@
+.guardian-hp{width:78%;margin-top:.42em;line-height:1.4;color:#fff0d8}
+.guardian-hp b{font:600 1.42em/1 Georgia,serif;color:#ffbb89;margin-left:.2em;vertical-align:-.06em}
+.guardian-bar{
+  position:relative;height:.6em;border:1px solid #dcb675;margin:.64em 0 .25em;
+  background:#321f1f;box-shadow:0 0 0 2px #061619,0 0 .6em #0b1218
+}
+.guardian-bar i{
+  display:block;height:100%;transform-origin:left;
+  background:linear-gradient(#ea8a60,#cc4530 47%,#a12a1a);box-shadow:inset 0 1px #ffc285
+}
+.guardian-bar:before,.guardian-bar:after{
+  content:'';position:absolute;top:50%;width:.5em;height:.5em;transform:translateY(-50%) rotate(45deg);
+  background:#ddab65;box-shadow:0 0 0 1px #5d351a,inset 0 0 0 1px #ffde9f
+}
+.guardian-bar:before{left:-.23em}
+.guardian-bar:after{right:-.23em}
+.defeat-panel .guardian-meta{display:flex;align-items:center;justify-content:center;gap:.36em}
+.defeat-panel .guardian-meta b{margin-right:.32em}
+.defeat-panel .guardian-meta .spell{width:1.58em;box-shadow:0 0 0 1px #66401b;margin:0 .12em}
+.defeat-report{grid-area:3/2;margin:1.12em var(--pad) 1.08em;min-width:0}
+.defeat-tip{
+  position:relative;display:flex;gap:1em;align-items:center;padding:.84em 1.12em;text-align:left;
+  color:#1b3431;border:1px solid #efca89;box-shadow:0 .24em .7em #0313157a;
+  background:linear-gradient(100deg,#ffebcbfa,#fff7e7ed 53%,#ffeaccc4),var(--art-heaven-sky) center 38%/cover
+}
+.defeat-tip:after{content:'';position:absolute;inset:3px;border:1px solid #b6834094;pointer-events:none}
+.defeat-tip>span{
+  flex:none;color:#ffeacc;writing-mode:vertical-rl;letter-spacing:.15em;font:1.16em/1.12 var(--script);
+  background:#972f1d;outline:1px solid #a23820;outline-offset:2px;padding:.3em .18em .16em;border-radius:1px
+}
+.defeat-tip strong{font:1.42em/1.22 var(--script);color:#853619;letter-spacing:.1em}
+.defeat-tip p{line-height:1.54;text-wrap:balance}
+.defeat-report dl{display:grid;grid-template-columns:repeat(3,1fr);margin:1.16em 0}
+.defeat-report dl div+div{border-left:1px solid #dfb47370}
+.defeat-report dt{color:#ede8d4;font-size:.9em;display:flex;align-items:center;justify-content:center;gap:.36em}
+.defeat-report svg{width:1.26em;height:1.26em;color:#ecca8d}
+.defeat-report dd{font:600 1.78em/1.15 Georgia,serif;color:#ffe0a6;margin:.2em 0 0;font-variant-numeric:lining-nums tabular-nums}
+.defeat-panel .buttons{
+  grid-area:4/2;display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:0 var(--pad) 1.55em
+}
+.defeat-panel .buttons .btn{
+  min-width:0;min-height:2.32em;margin:0;padding:.44em .6em;letter-spacing:.1em;
+  background:linear-gradient(#ffe9b5,#dbad65);box-shadow:inset 0 0 0 2px #e6c483,inset 0 0 0 3px #986234;
+  color:#402309;border:0
+}
+.defeat-panel .buttons .alt{
+  color:#ffe5ab;background:linear-gradient(#184543,#0f3231);
+  box-shadow:inset 0 0 0 1px #d1a966,inset 0 0 0 3px #163332,inset 0 0 0 4px #997743
+}
+.defeat-panel .btn:focus-visible{filter:brightness(1.18);outline:2px solid #fff0ae;outline-offset:-.38em}
+@media(prefers-reduced-motion:no-preference){
+  .guardian-bar i{animation:show-life .48s ease-out}
+  @keyframes show-life{from{transform:scaleX(0)}}
+}
+@media (min-aspect-ratio:11/10) and (max-height:620px){
+  .panel.defeat-panel{
+    width:min(100%,54em);
+    font-size:clamp(11px,min(1.87vw,calc((100dvh - max(18px,env(safe-area-inset-bottom))) / 28)),18px)
+  }
+  .defeat-report{margin-block:.72em .75em}
+  .defeat-tip{padding:.65em 1em}
+  .defeat-report dl{margin:.86em 0}
+  .defeat-report dd{font-size:1.58em;margin-top:.12em}
+  .defeat-panel .buttons{margin-bottom:1.06em}
+  .guardian-hp{margin-top:.22em}
+}
+@media (min-aspect-ratio:11/10) and (max-height:350px){
+  .defeat-report dl{margin:.62em 0}
+  .defeat-report{margin-block:.54em}
+}
+@media (max-aspect-ratio:11/10){
+  .guardian-hp{width:94%;max-width:12em}
+  .defeat-report{grid-area:4/1;margin-block:.92em}
+  .defeat-panel .buttons{grid-area:5/1;margin-bottom:0}
+}
+@media (orientation:portrait) and (max-height:680px){
+  .defeat-report{margin-block:.72em}
+  .defeat-tip{padding:.7em 1em;gap:.84em}
+  .defeat-report dl{margin:.78em 0}
+  .guardian-hp{margin-top:.18em}
+}

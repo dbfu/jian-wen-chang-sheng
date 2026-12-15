@@ -1,0 +1,365 @@
+/* 功法图鉴 */
+.panel.scripture{
+  --rail:clamp(86px,15vw,9.4em);--head:3.8em;--gutter:1.05em;
+  position:relative;isolation:isolate;display:grid;padding:0;
+  width:min(100%,66em);height:min(100%,36em);font-size:clamp(12px,min(1.72vw,3.55dvh),18px);
+  grid-template-columns:var(--rail) minmax(0,1fr);
+  grid-template-rows:var(--head) minmax(0,1fr) auto;
+  border:1px solid #efcd89;box-shadow:0 0 0 2px #0b2729,0 0 0 3px #ab8751,0 14px 54px #020d14a6;
+  color:#213530;background:linear-gradient(105deg,#f1dfc3f5,#fff6e7ed 56%,#f4e3cae6),var(--art-heaven-sky) left bottom/cover
+}
+.scripture:before{
+  content:'';grid-area:1/1/2/-1;z-index:-1;border-bottom:2px solid #be9c5c;
+  background:linear-gradient(90deg,#0a272aee,#113a3ad6,#092329ed),var(--art-pilgrimage) center 42%/cover
+}
+.scripture h2{
+  grid-area:1/1;margin:0;font-size:min(1.79em,3vw);line-height:1;color:#ffdf9e;
+  letter-spacing:.055em;text-indent:.055em;text-shadow:0 2px 3px #031516;white-space:nowrap
+}
+.scripture h2:before,.scripture h2:after{display:none}
+.scripture .close{
+  top:calc(var(--head) / 2);transform:translateY(-50%);right:.82em;z-index:1;
+  width:2.36em;height:2.36em;color:#ffe0a9;border-color:#d3b37e99
+}
+.scripture .tabs{
+  grid-area:1/2/2/-1;display:grid;grid-template-columns:repeat(5,1fr);
+  margin:0 4.1em 0 .5em;gap:.4em
+}
+.scripture .tabs button{
+  position:relative;font:1.42em var(--script);letter-spacing:.12em;text-indent:.12em;
+  width:auto;min-width:0;color:#ebdfc5;border:none;padding:0;text-shadow:0 1px 3px #061617
+}
+.scripture .tabs button[aria-pressed=true]{
+  color:#ffe09e;background:linear-gradient(0deg,#dbad5547,transparent 94%);
+  box-shadow:inset 0 -3px #f5ce81;text-shadow:0 0 12px #f8c062a1
+}
+.scripture .tabs button[aria-pressed=true]:after{
+  content:'';position:absolute;left:50%;bottom:.16em;transform:translateX(-50%) rotate(45deg);
+  width:.38em;height:.38em;background:#e7bd71;border:1px solid #ffecb6
+}
+.scripture .school-guide{
+  grid-area:2/1/-1/2;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:.42em;
+  margin:0;padding:.72em .5em;background:linear-gradient(#123637,#061f23);border-right:2px solid #cba568
+}
+.school-guide button{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;
+  overflow:hidden;background:linear-gradient(110deg,#214442,#0a2326);color:#ecdcbf;
+  border:1px solid #aa955872;padding:0 .62em 0 0
+}
+.school-guide button:before{
+  content:'';position:absolute;inset:0;z-index:-1;opacity:.44;
+  background:linear-gradient(120deg,var(--wash),#0f2928 90%),var(--art-pilgrimage) center/cover
+}
+.school-guide canvas{
+  position:absolute;z-index:-1;left:0;top:0;width:73%;height:100%;object-fit:cover;
+  mask-image:linear-gradient(90deg,black 62%,transparent);filter:saturate(.68) brightness(.9)
+}
+.school-guide span{font:min(1.45em,5.8dvh)/1 var(--script);letter-spacing:.13em;writing-mode:vertical-rl;white-space:nowrap;text-shadow:0 1px 4px #061617}
+.school-guide button[aria-pressed=true]{
+  color:#ffe9b2;border-color:#ffe29c;
+  box-shadow:inset 0 0 0 2px #2b281c,inset 0 0 0 3px #dcaf63,0 0 .5em #eabd6344;
+  background:linear-gradient(110deg,#dbbb7d,#935623 92%)
+}
+.school-guide [aria-pressed=true] canvas{filter:none}
+.school-guide button[aria-pressed=true]:after{
+  content:'';position:absolute;top:50%;right:0;width:.6em;height:.6em;
+  transform:translate(50%,-50%) rotate(45deg);background:#ffe7ac
+}
+.scripture .shelfNote{
+  grid-area:3/2/4/-1;margin:0 var(--gutter);min-height:3em;
+  display:flex;gap:.7em;align-items:center;text-align:left;line-height:1.4;font-size:.92em;color:#704e2c
+}
+.shelfNote:before{content:'';width:.46em;height:.46em;transform:rotate(45deg);flex:none;background:#a27636}
+.scripture>.btn{display:none}
+
+/* Directory and open page */
+.skill-book{
+  grid-area:2/2/3/-1;display:grid;grid-template-columns:41% minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);container:skills / size;
+  gap:var(--gutter);padding:var(--gutter) var(--gutter) 0;min-height:0
+}
+.skill-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));
+  gap:.38em .45em;min-height:0
+}
+.skill-list button{
+  display:flex;align-items:center;gap:.7em;position:relative;white-space:nowrap;
+  padding:0 .72em;background:linear-gradient(100deg,#fffaf1d9,#faf0da91);
+  border:1px solid #b7975d7d;border-radius:2px;color:#233734
+}
+.skill-list .spell{width:min(2.12em,10.9cqh);box-shadow:0 0 0 1px #3d321f,0 0 0 2px #cda3538c}
+.skill-list span{font-size:1.03em}
+.skill-list button:first-child{grid-column:1/-1}
+.skill-list small{margin-left:auto;font-size:.85em;color:#97512d;letter-spacing:.12em}
+.skill-list button[aria-pressed=true]{
+  background:linear-gradient(110deg,#135046,#133335);color:#fff3cd;border-color:#886732;
+  box-shadow:inset 0 0 0 2px #114034,inset 0 0 0 3px #d6b378
+}
+.skill-list [aria-pressed=true] small{color:#ffda8c}
+.skill-details{
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr);isolation:isolate;
+  border:1px solid #bd9655;box-shadow:inset 0 0 0 3px #f9edda,inset 0 0 0 4px #c9a76780;
+  background:linear-gradient(152deg,#fff9eafc,#fff8e8e6 60%,#f9eed399),var(--art-heaven-sky) left bottom/cover
+}
+.skill-leaf{display:flex;flex-direction:column;padding:4.6cqh 1.25em;text-align:left}
+.skill-leaf header{display:flex;flex:none;align-items:center;gap:1.12em;position:relative;padding:.35em .28em .85em}
+.skill-leaf header:after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,#c69950,#c6995066 84%,transparent)
+}
+.skill-leaf .spell{
+  width:3.32em;box-shadow:0 0 0 2px #163433,0 0 0 4px #e5c487,0 0 0 5px #956738,0 4px 10px #5b3b0a77
+}
+.skill-leaf h3{font:2.2em/1.15 var(--script);letter-spacing:.08em;color:#143c38}
+.skill-leaf small{
+  font:1em/1.05 var(--script);letter-spacing:.08em;writing-mode:vertical-rl;color:#fff4cf;
+  background:#9f3725;outline:1px solid #9f3725;outline-offset:1px;padding:.22em .1em
+}
+.skill-leaf dl{flex:1;display:grid;grid-template-columns:auto 1fr;gap:.24em .76em;align-items:baseline;align-content:space-evenly;margin:.46em 0}
+.skill-leaf dt{position:relative;color:#1b5f55;letter-spacing:.12em;white-space:nowrap}
+.skill-leaf dd{margin:0;line-height:1.44}
+.skill-leaf b{color:#136154;font-weight:bold}
+@container skills (min-width:44em) and (min-height:17.5em){
+  .skill-leaf dl{
+    column-gap:1.75em;
+    background:linear-gradient(transparent,#b8935485 20% 80%,transparent) 3.05em center/1px 100% no-repeat
+  }
+  .skill-leaf dt:after{
+    content:'';position:absolute;left:2.87em;top:50%;width:.43em;height:.43em;
+    background:#b88a42;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 2px #fff5dc
+  }
+}
+.skill-links{border-top:1px solid #b98d4c70;padding-top:.46em;color:#79431e}
+.skill-links p{font-size:.94em;line-height:1.55}
+.skill-links strong{display:inline-block;color:#9d371e;margin-right:.9em}
+@container skills (max-width:42em) or (max-height:17em){
+  .skill-list{gap:.27em}
+  .skill-list button{gap:.43em;padding:0 .52em}
+  .skill-list span{font-size:1em}
+  .skill-leaf{padding:3.9cqh .85em}
+  .skill-leaf header{gap:.9em;padding:.24em .28em .62em}
+  .skill-leaf .spell{width:2.6em}
+  .skill-leaf h3{font-size:1.85em}
+  .skill-leaf dl{gap:.19em .54em;margin:.32em 0;font-size:.96em}
+  .skill-leaf dd,.skill-links p{line-height:1.35}
+  .skill-links{padding-top:.3em}
+  .skill-links strong{margin-right:.6em}
+}
+@container skills (max-width:38em){
+  .skill-list button{gap:.4em;padding:0 .4em}
+  .skill-list .spell{width:1.58em}
+  .skill-list span{font-size:.94em}
+}
+@media(orientation:landscape) and (max-height:340px){
+  .panel.scripture{--head:3.25em;--gutter:.75em}
+  .scripture .shelfNote{min-height:2.4em}
+  .scripture .tabs button{font-size:1.3em}
+}
+@media(hover:hover){
+  .scripture .tabs button:hover{color:#ffe19e}
+  .skill-list button:hover,.school-guide button:hover{border-color:#c28a2f;filter:brightness(1.06)}
+}
+
+/* 合击 · one emblem per entry, both component spells on the open page. */
+.combo-book{grid-template-columns:47% minmax(0,1fr)}
+.combo-book .skill-list{
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));
+  gap:0;background:linear-gradient(120deg,#fffaf0d9,#ffefd085);
+  border:1px solid #bc975b9c
+}
+.combo-book .skill-list button{
+  grid-column:auto;display:grid;grid-template-columns:1.78em 4.08em;align-items:center;
+  justify-content:center;gap:.38em;padding:0;border-radius:0;font-size:min(1.09em,2.18cqw)
+}
+.combo-book .skill-list button[aria-pressed=false]{
+  background:none;border-color:transparent
+}
+.combo-book .skill-list button:not(:nth-child(3n)):after{
+  content:'';position:absolute;right:-1px;inset-block:16%;width:1px;background:#bc955974
+}
+.combo-book .skill-list button:nth-child(n+4):before{
+  content:'';position:absolute;top:-1px;inset-inline:9%;height:1px;background:#bc955974
+}
+.combo-book .skill-list span{font:1em/1.12 var(--script);letter-spacing:.02em;justify-self:start}
+.skill-list .combo-icon{
+  width:100%;background-size:500% 300%;background-origin:border-box;
+  border-color:#e8bf7c;box-shadow:0 0 0 1px #785326,inset 0 0 0 .065em #271e13
+}
+.combo-swords{background-image:var(--art-combo-swords)}
+.combo-frost{background-image:var(--art-combo-frost)}
+.combo-body{background-image:var(--art-combo-body)}
+.combo-phoenix{background-image:var(--art-combo-phoenix)}
+.skill-list [aria-pressed=true] .combo-icon{border-color:#ffe7a5;box-shadow:0 0 0 1px #ce9640,inset 0 0 0 .065em #271e13}
+@container skills (max-width:44em) and (min-height:16.3em){
+  .combo-book .skill-list button{
+    grid-template-columns:1fr;place-content:center;justify-items:center;gap:.29em;font-size:min(1.16em,2.8cqw,5.55cqh)
+  }
+  .combo-book .skill-list span{justify-self:center}
+  .skill-list .combo-icon{width:1.6em}
+}
+.combo-book .skill-leaf{min-width:0}
+.combo-book .skill-leaf header{flex-direction:column;gap:.68em;padding:0 0 1em}
+.combo-book .skill-leaf h3{
+  display:flex;align-items:center;justify-content:center;gap:.5em;font-size:2.04em;
+  letter-spacing:.12em;text-indent:.12em;white-space:nowrap;max-width:100%
+}
+.combo-book h3:before,.combo-book h3:after{
+  content:'';width:1.8em;height:.2em;background:linear-gradient(90deg,transparent,#b4843a);
+  clip-path:polygon(0 44%,80% 44%,90% 0,100% 50%,90% 100%,80% 56%,0 56%)
+}
+.combo-book h3:after{transform:scaleX(-1)}
+.combo-book .skill-leaf header p{
+  display:grid;grid-template-columns:auto 4.26em auto 4.26em auto;place-items:center;
+  gap:.58em;white-space:nowrap;font-size:1.07em;color:#813e20
+}
+.combo-book .skill-leaf header span{letter-spacing:.04em;text-indent:.04em}
+.combo-book .skill-leaf .spell{width:2.26em;box-shadow:0 0 0 2px #163433,0 0 0 3px #cf9d54}
+.combo-book .skill-leaf dl{margin:.4em 0 0}
+.combo-book .skill-leaf dd{text-wrap:balance}
+@media(hover:hover){
+  .combo-book .skill-list button[aria-pressed=false]:hover{background:#e8cf9966;filter:none}
+}
+@container skills (max-width:42em) or (max-height:17em){
+  .combo-book .skill-leaf{padding-inline:.8em}
+  .combo-book .skill-leaf header{gap:.52em;padding-bottom:.7em}
+  .combo-book .skill-leaf .spell{width:2em}
+  .combo-book .skill-leaf h3{font-size:1.68em}
+  .combo-book .skill-leaf header p{font-size:min(1em,2.65cqw);gap:.42em}
+}
+
+/* 境界 · signature art followed by ten milestones in reading order. */
+.realm-book,.heart-book,.boon-book{
+  grid-area:2/2/3/-1;display:grid;min-height:0;text-align:left;
+  margin:var(--gutter) var(--gutter) 0;container:chapter / size
+}
+.realm-book{grid-template-rows:auto minmax(0,1fr);gap:.56em}
+.ultimate-banner{
+  display:flex;align-items:center;gap:1.2em;padding:.8em 1.25em;color:#fff3d9;
+  background:linear-gradient(95deg,#103936fa,#173532d9 69%,#11262683),var(--art-pilgrimage) center 54%/cover;
+  border:1px solid #a27938;box-shadow:inset 0 0 0 3px #12302b,inset 0 0 0 4px #d6ae6d9e
+}
+.ultimate-banner .spell{width:3.15em;box-shadow:0 0 0 2px #142c29,0 0 0 3px #cea866}
+.ultimate-banner h3{display:flex;align-items:center;gap:.6em;font:1.68em var(--script);letter-spacing:.06em;color:#ffe1a1}
+.ultimate-banner small{font:.56em Song;letter-spacing:.04em;border:1px solid #edc69aba;padding:.08em .38em}
+.ultimate-banner p{font-size:.96em;line-height:1.42;margin-top:.23em;text-wrap:balance}
+.ultimate-banner>span{white-space:nowrap;margin-left:auto;color:#ffe2a4;font-size:.92em;text-shadow:0 1px 4px #001917}
+.realm-steps{
+  display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,1fr);
+  gap:0 1.3em;list-style:none;padding:0;margin:0
+}
+.realm-steps li{
+  position:relative;display:grid;grid-template-columns:5.66em 1fr;align-items:center;
+  padding-left:1.2em;border-bottom:1px solid #bc965d4d;line-height:1.38
+}
+.realm-steps li:before{
+  content:'';position:absolute;left:.18em;width:.44em;height:.44em;
+  transform:rotate(45deg);background:#b68541;border:1px solid #f9e6b8;outline:1px solid #be9860
+}
+.realm-steps li:last-child:before{background:#a22e1a}
+.realm-steps b{font:1.27em var(--script);color:#843a23}
+.realm-steps span{font-size:.94em}
+
+/* 心法 and 破境 */
+.heart-book{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:.39em .75em}
+.heart-book article,.boon-options article{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1em;padding:0 1em;
+  border:1px solid #b38f536e;
+  background:linear-gradient(100deg,#fffaf0e0,#fff7e798)
+}
+.heart-book .spell{width:min(2.84em,15cqh)}
+.heart-book h3,.boon-options h3{font:1.38em var(--script);letter-spacing:.06em;color:#15473e}
+.heart-book p,.boon-options p{line-height:1.42;font-size:.94em;margin-top:.15em}
+.boon-book{grid-template-rows:auto 1fr;gap:.65em}
+.boon-book nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.65em}
+.boon-book button{
+  color:#6e4a28;border:1px solid #ae874c94;padding:.38em 0;
+  font:1.38em var(--script);background:#fff8ea70
+}
+.boon-book button span{font:.66em Song;margin-right:.8em;vertical-align:middle}
+.boon-book button[aria-pressed=true]{background:#17443f;color:#ffebbc;box-shadow:inset 0 0 0 2px #153531,inset 0 0 0 3px #d2ac68}
+.boon-options{display:grid;grid-auto-rows:1fr;gap:.5em}
+.boon-options article{grid-template-columns:auto 11em 1fr;gap:1.24em}
+.boon-options .spell{width:min(3.1em,13cqh)}
+.boon-options small{display:block;font-size:.91em;margin-top:.26em;color:#8c471b}
+.boon-options p{border-left:1px solid #c29a6185;padding:.4em 0 .4em 1.5em;margin:0;font-size:1em}
+
+@container chapter (max-height:20em){
+  .heart-book article{padding-inline:.82em;gap:.8em}
+  .heart-book .spell{width:2.5em}
+  .heart-book h3{font-size:1.26em}
+  .heart-book p{font-size:.92em;line-height:1.27;margin-top:.06em}
+}
+@container chapter (max-width:42em) or (max-height:17em){
+  .ultimate-banner{padding:.54em .95em;gap:.85em}
+  .ultimate-banner h3{font-size:1.42em}
+  .ultimate-banner .spell{width:2.65em}
+  .ultimate-banner p{font-size:.92em;margin:0;line-height:1.35}
+  .realm-steps{column-gap:.75em}
+  .realm-steps li{grid-template-columns:4.85em 1fr;padding-left:.95em;line-height:1.24}
+  .realm-steps li:before{width:.32em;height:.32em}
+  .realm-steps b{font-size:1.1em}
+  .realm-steps span{font-size:.9em}
+  .heart-book article,.boon-options article{padding-inline:.7em;gap:.7em}
+  .heart-book h3,.boon-options h3{font-size:1.24em}
+  .heart-book .spell{width:2.16em}
+  .heart-book p,.boon-options p{font-size:.92em;line-height:1.29}
+  .boon-options article{grid-template-columns:auto 9.6em 1fr}
+  .boon-options p{padding:.22em 0 .22em .7em}
+  .boon-options small{font-size:.84em;margin:0}
+  .boon-book button{font-size:1.23em}
+}
+@container chapter (max-height:17.3em){
+  .heart-book article>div{line-height:1.2}
+  .heart-book h3,.heart-book p{display:inline}
+  .heart-book h3{margin-right:.48em}
+}
+@media(orientation:landscape) and (max-height:340px){
+  .realm-book,.heart-book,.boon-book,.boon-options{gap:.3em .55em}
+  .heart-book{grid-template-rows:repeat(4,auto)}
+}
+@media(orientation:portrait){
+  .panel.scripture{
+    font-size:clamp(12px,3.5vw,17px);width:min(100%,38em);height:auto;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:var(--head) 4.8em 3.1em;
+    --gutter:.85em
+  }
+  .scripture h2{font-size:1.95em}
+  .scripture .school-guide{
+    grid-area:2/1;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;
+    border-right:none;padding:.4em;gap:.32em
+  }
+  .school-guide button{padding-right:.36em}
+  .school-guide span{font-size:1.19em}
+  .scripture .tabs{grid-area:3/1;margin:0;gap:0;background:#103435}
+  .scripture .tabs button{font-size:1.27em}
+  .scripture .shelfNote{grid-area:4/1;margin-block:.55em}
+  .skill-book{
+    grid-area:5/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    container-type:inline-size;padding:0 var(--gutter) var(--gutter)
+  }
+  .skill-list{grid-template-rows:repeat(6,2.85em);gap:.36em}
+  .skill-list button{padding-inline:.76em;gap:.75em}
+  .skill-list .spell{width:1.95em}
+  .skill-list span{font-size:1em}
+  .skill-leaf{padding:1em 1.2em}
+  .skill-leaf dl{gap:.53em .72em;margin:.85em 0 .5em;font-size:1em}
+  .skill-leaf .spell{width:3em}
+  .skill-leaf dd,.skill-links p{line-height:1.52}
+  .realm-book,.heart-book,.boon-book{grid-area:5/1;container-type:inline-size;margin:0 var(--gutter)}
+  .ultimate-banner{display:grid;grid-template-columns:auto 1fr auto;gap:.4em .7em;padding-inline:1em}
+  .ultimate-banner>div{display:contents}
+  .ultimate-banner h3{font-size:1.5em;white-space:nowrap}
+  .ultimate-banner>span{grid-area:1/3}
+  .ultimate-banner p{grid-area:2/1/3/-1}
+  .realm-steps,.heart-book{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:auto}
+  .realm-steps li{padding-block:.6em}
+  .heart-book article{padding-block:.48em}
+  .boon-book button span{display:block;margin:0 0 .2em}
+  .boon-options article{grid-template-columns:auto 1fr;padding:.82em 1em;gap:.45em .9em}
+  .boon-options p{grid-column:1/-1;border:0;padding:0}
+  .boon-options .spell{width:2.65em}
+  .combo-book .skill-list{grid-template-rows:repeat(5,3.2em)}
+  .combo-book .skill-list button{font-size:min(1.13em,4.55cqw)}
+  .combo-book .skill-leaf header p{font-size:1em}
+  .scripture>.btn{display:block;justify-self:center;margin:.7em auto 1em}
+}

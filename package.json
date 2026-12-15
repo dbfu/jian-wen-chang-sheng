@@ -1,0 +1,14 @@
+{
+  "name": "xian-mo-wen-dao",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "license": "GPL-3.0-only",
+  "devDependencies": {"vite": "7.3.8"}
+}

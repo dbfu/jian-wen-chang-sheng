@@ -1,0 +1,36 @@
+@media(orientation:landscape) and (max-height:620px){
+  #overlay{
+    grid-template:minmax(0,1fr)/minmax(0,1fr);
+    padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+            max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    -webkit-text-size-adjust:100%;text-size-adjust:100%
+  }
+  .panel,.panel.wide{
+    font-size:clamp(12px,3.45dvh,16px);padding:1.15em 1.7em;
+    max-width:100%;background-size:cover
+  }
+  .panel.wide{width:min(100%,60em)}
+  .panel h2{font-size:2em;line-height:1.14;margin-bottom:.4em}
+  .panel .close{top:.85em;right:1.05em;width:2.35em;height:2.35em}
+  .panel p{line-height:1.52}
+  .panel .btn{margin-top:.75em;padding:.38em .85em;min-height:2.2em}
+  .panel .home-link{margin-top:.36em;padding:.5em 1em}
+  .panel .master{margin:.6em 0;gap:.45em}
+  .panel .master button{padding:.5em .7em;background:#faf2df99;color:#18433c;border:1px solid #ad9262}
+  .panel .master button[aria-pressed=true]{background:#15534d;color:#ffe5a1;border-color:#15534d}
+}
+
+@media(orientation:landscape) and (max-height:350px){
+  .panel,.panel.wide{padding:1em 1.3em}
+  .panel h2{margin-bottom:.25em;font-size:1.75em}
+  .panel .btn{margin-top:.48em}
+  .panel .master{margin:.35em 0}
+  .panel .home-link{margin-top:.15em;padding:.42em 1em}
+  .difficulty h2,.chosen-path{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .4em .6rem}
+}
+
+@media(orientation:landscape) and (max-height:305px){
+  .panel .btn{margin-top:.35em}
+  .panel .master button{padding-block:.34em}
+  .difficulty .realm-card{height:38dvh}
+}
